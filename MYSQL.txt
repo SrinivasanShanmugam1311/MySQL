@@ -1,0 +1,274 @@
+Ref's:
+https://www.youtube.com/watch?v=FRzbOb3jdLg&list=PLavw5C92dz9Hxz0YhttDniNgKejQlPoAn
+https://chatgpt.com/share/68cfe7c5-e9fc-8011-91b1-e23df7b18963
+
+MYSQL Online editor: https://onecompiler.com/mysql/43xcjv6dw
+
+CREATE TABLE Employees (
+    emp_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department_id INT,
+    salary DECIMAL(10,2),
+    hire_date DATE
+);
+
+INSERT INTO Employees VALUES
+(1, 'Alice', 1, 60000, '2020-01-15'),
+(2, 'Bob', 2, 55000, '2019-03-10'),
+(3, 'Charlie', 1, 70000, '2018-07-23'),
+(4, 'David', 3, 45000, '2021-06-01'),
+(5, 'Eva', 2, 80000, '2017-11-12');
+
+CREATE TABLE Departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(50)
+);
+
+INSERT INTO Departments VALUES
+(1, 'HR'),
+(2, 'IT'),
+(3, 'Finance');
+
+CREATE TABLE Projects (
+    project_id INT PRIMARY KEY,
+    project_name VARCHAR(50),
+    emp_id INT,
+    budget DECIMAL(12,2)
+);
+
+INSERT INTO Projects VALUES
+(101, 'Recruitment System', 1, 20000),
+(102, 'AI Chatbot', 2, 50000),
+(103, 'Payroll System', 3, 30000),
+(104, 'Budget Tracker', 4, 15000),
+(105, 'Cloud Migration', 4, 60000);
+
+# Select all employee names
+SELECT 'DEBUG: Selected all employee names' AS debug_info;
+SELECT name FROM Employees;
+
+# Get all departments.
+SELECT 'DEBUG: Get all departments.' AS debug_info;
+SELECT * FROM Departments;
+
+# Show employees hired after 2020-01-01
+SELECT 'DEBUG: Show employees hired after 2020-01-01' AS debug_info;
+SELECT * 
+FROM Employees
+WHERE hire_date > '2020-01-01';
+
+# Find employee with salary greater than 60000.
+SELECT 'DEBUG: Find employee with salary greater than 60000.' AS debug_info;
+SELECT * 
+FROM Employees
+WHERE salary > 60000;
+
+# List employees working in IT department.
+SELECT 'DEBUG: List employees working in IT department.' AS debug_info;
+SELECT e.*
+FROM Employees e
+JOIN Departments d ON d.department_id = e.department_id
+WHERE d.department_name = 'IT';
+
+# Show project names assigned to employee Alice
+SELECT 'DEBUG: Show project names assigned to employee Alice' AS debug_info;
+SELECT p.project_name
+FROM Projects p
+JOIN Employees e ON e.emp_id = p.emp_id
+WHERE e.name = 'Alice';
+
+# Count total employees.
+SELECT 'DEBUG: Count total employees.' AS debug_info;
+SELECT COUNT(*) AS total_employees
+FROM Employees;
+
+# Find the maximum salary
+SELECT 'DEBUG: Find the maximum salary' AS debug_info;
+SELECT MAX(salary) AS max_salary
+FROM Employees;
+
+# Show employees ordered by salary (descending).
+SELECT 'DEBUG: Show employees ordered by salary (descending).' AS debug_info;
+SELECT *
+FROM Employees
+ORDER BY salary DESC;
+
+# Display department names of employees.
+SELECT 'DEBUG: Display department names of employees.' AS debug_info;
+SELECT e.name AS employee, d.department_name AS department
+FROM Employees e
+JOIN Departments d ON d.department_id = e.department_id;
+
+# Find average salary of each department.
+SELECT 'DEBUG: Find average salary of each department.' AS debug_info;
+SELECT d.department_name, AVG(e.salary) AS avg_salary
+FROM Employees e
+JOIN Departments d ON d.department_id = e.department_id
+GROUP BY d.department_id, d.department_name;
+
+# List employees who don’t have any projects.
+SELECT 'DEBUG: List employees who don’t have any projects.' AS debug_info;
+SELECT e.*
+FROM Employees e
+LEFT JOIN Projects p ON p.emp_id = e.emp_id
+WHERE p.emp_id IS NULL;
+
+# Show top 2 highest paid employees.
+SELECT 'DEBUG: Show top 2 highest paid employees.' AS debug_info;
+SELECT *
+FROM Employees
+ORDER BY salary DESC
+LIMIT 2;
+
+Output:
+
++------------------------------------+
+| debug_info                         |
++------------------------------------+
+| DEBUG: Selected all employee names |
++------------------------------------+
++---------+
+| name    |
++---------+
+| Alice   |
+| Bob     |
+| Charlie |
+| David   |
+| Eva     |
++---------+
++-----------------------------+
+| debug_info                  |
++-----------------------------+
+| DEBUG: Get all departments. |
++-----------------------------+
++---------------+-----------------+
+| department_id | department_name |
++---------------+-----------------+
+|             1 | HR              |
+|             2 | IT              |
+|             3 | Finance         |
++---------------+-----------------+
++----------------------------------------------+
+| debug_info                                   |
++----------------------------------------------+
+| DEBUG: Show employees hired after 2020-01-01 |
++----------------------------------------------+
++--------+-------+---------------+----------+------------+
+| emp_id | name  | department_id | salary   | hire_date  |
++--------+-------+---------------+----------+------------+
+|      1 | Alice |             1 | 60000.00 | 2020-01-15 |
+|      4 | David |             3 | 45000.00 | 2021-06-01 |
++--------+-------+---------------+----------+------------+
++------------------------------------------------------+
+| debug_info                                           |
++------------------------------------------------------+
+| DEBUG: Find employee with salary greater than 60000. |
++------------------------------------------------------+
++--------+---------+---------------+----------+------------+
+| emp_id | name    | department_id | salary   | hire_date  |
++--------+---------+---------------+----------+------------+
+|      3 | Charlie |             1 | 70000.00 | 2018-07-23 |
+|      5 | Eva     |             2 | 80000.00 | 2017-11-12 |
++--------+---------+---------------+----------+------------+
++-------------------------------------------------+
+| debug_info                                      |
++-------------------------------------------------+
+| DEBUG: List employees working in IT department. |
++-------------------------------------------------+
++--------+------+---------------+----------+------------+
+| emp_id | name | department_id | salary   | hire_date  |
++--------+------+---------------+----------+------------+
+|      2 | Bob  |             2 | 55000.00 | 2019-03-10 |
+|      5 | Eva  |             2 | 80000.00 | 2017-11-12 |
++--------+------+---------------+----------+------------+
++------------------------------------------------------+
+| debug_info                                           |
++------------------------------------------------------+
+| DEBUG: Show project names assigned to employee Alice |
++------------------------------------------------------+
++--------------------+
+| project_name       |
++--------------------+
+| Recruitment System |
++--------------------+
++-------------------------------+
+| debug_info                    |
++-------------------------------+
+| DEBUG: Count total employees. |
++-------------------------------+
++-----------------+
+| total_employees |
++-----------------+
+|               5 |
++-----------------+
++--------------------------------+
+| debug_info                     |
++--------------------------------+
+| DEBUG: Find the maximum salary |
++--------------------------------+
++------------+
+| max_salary |
++------------+
+|   80000.00 |
++------------+
++-------------------------------------------------------+
+| debug_info                                            |
++-------------------------------------------------------+
+| DEBUG: Show employees ordered by salary (descending). |
++-------------------------------------------------------+
++--------+---------+---------------+----------+------------+
+| emp_id | name    | department_id | salary   | hire_date  |
++--------+---------+---------------+----------+------------+
+|      5 | Eva     |             2 | 80000.00 | 2017-11-12 |
+|      3 | Charlie |             1 | 70000.00 | 2018-07-23 |
+|      1 | Alice   |             1 | 60000.00 | 2020-01-15 |
+|      2 | Bob     |             2 | 55000.00 | 2019-03-10 |
+|      4 | David   |             3 | 45000.00 | 2021-06-01 |
++--------+---------+---------------+----------+------------+
++-----------------------------------------------+
+| debug_info                                    |
++-----------------------------------------------+
+| DEBUG: Display department names of employees. |
++-----------------------------------------------+
++----------+------------+
+| employee | department |
++----------+------------+
+| Alice    | HR         |
+| Bob      | IT         |
+| Charlie  | HR         |
+| David    | Finance    |
+| Eva      | IT         |
++----------+------------+
++------------------------------------------------+
+| debug_info                                     |
++------------------------------------------------+
+| DEBUG: Find average salary of each department. |
++------------------------------------------------+
++-----------------+--------------+
+| department_name | avg_salary   |
++-----------------+--------------+
+| HR              | 65000.000000 |
+| IT              | 67500.000000 |
+| Finance         | 45000.000000 |
++-----------------+--------------+
++------------------------------------------------------+
+| debug_info                                           |
++------------------------------------------------------+
+| DEBUG: List employees who don’t have any projects.   |
++------------------------------------------------------+
++--------+------+---------------+----------+------------+
+| emp_id | name | department_id | salary   | hire_date  |
++--------+------+---------------+----------+------------+
+|      5 | Eva  |             2 | 80000.00 | 2017-11-12 |
++--------+------+---------------+----------+------------+
++-------------------------------------------+
+| debug_info                                |
++-------------------------------------------+
+| DEBUG: Show top 2 highest paid employees. |
++-------------------------------------------+
++--------+---------+---------------+----------+------------+
+| emp_id | name    | department_id | salary   | hire_date  |
++--------+---------+---------------+----------+------------+
+|      5 | Eva     |             2 | 80000.00 | 2017-11-12 |
+|      3 | Charlie |             1 | 70000.00 | 2018-07-23 |
++--------+---------+---------------+----------+------------+
